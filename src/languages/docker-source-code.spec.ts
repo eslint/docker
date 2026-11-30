@@ -59,6 +59,30 @@ describe("DockerFileSourceCode", () => {
 			expect(loc.start.line).toBe(1);
 			expect(loc.end.line).toBe(2);
 		});
+
+		it("should treat a standalone CR as a line ending", () => {
+			const text = "FROM alpine\rRUN echo hi\r";
+			const sourceCode = createSourceCode(text);
+			const run = sourceCode.ast.body[1] as RunInstructionNode;
+
+			expect(sourceCode.getRange(run)).toEqual([12, 23]);
+			expect(sourceCode.getLoc(run)).toEqual({
+				start: { line: 2, column: 1 },
+				end: { line: 2, column: 12 },
+			});
+		});
+
+		it("should count CRLF as a single line ending", () => {
+			const text = "FROM alpine\r\nRUN echo hi\r\n";
+			const sourceCode = createSourceCode(text);
+			const run = sourceCode.ast.body[1] as RunInstructionNode;
+
+			expect(sourceCode.getRange(run)).toEqual([13, 24]);
+			expect(sourceCode.getLoc(run)).toEqual({
+				start: { line: 2, column: 1 },
+				end: { line: 2, column: 12 },
+			});
+		});
 	});
 
 	describe("traverse", () => {

@@ -85,7 +85,12 @@ export class DockerFileSourceCode extends TextSourceCodeBase<{
 			const offsets = [0];
 
 			for (let i = 0; i < this.text.length; i++) {
-				if (this.text[i] === "\n") {
+				// LF, CRLF, and a standalone CR each end a line, matching
+				// the parser's createPositionConverter().
+				if (
+					this.text[i] === "\n" ||
+					(this.text[i] === "\r" && this.text[i + 1] !== "\n")
+				) {
 					offsets.push(i + 1);
 				}
 			}
