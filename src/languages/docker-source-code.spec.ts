@@ -72,6 +72,20 @@ describe("DockerFileSourceCode", () => {
 			});
 		});
 
+		it("should split lines on LF, CRLF, and standalone CR", () => {
+			const sourceCode = createSourceCode(
+				"FROM alpine\rRUN echo one\r\nRUN echo two\nRUN echo three\n",
+			);
+
+			expect(sourceCode.lines).toEqual([
+				"FROM alpine",
+				"RUN echo one",
+				"RUN echo two",
+				"RUN echo three",
+				"",
+			]);
+		});
+
 		it("should count CRLF as a single line ending", () => {
 			const text = "FROM alpine\r\nRUN echo hi\r\n";
 			const sourceCode = createSourceCode(text);

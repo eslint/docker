@@ -71,7 +71,7 @@ export class DockerFileSourceCode extends TextSourceCodeBase<{
 	 * @param options.ast The root node of the file's syntax tree.
 	 */
 	constructor({ text, ast }: DockerFileSourceCodeOptions) {
-		super({ text, ast });
+		super({ text, ast, lineEndingPattern: /\r\n|[\r\n]/u });
 		this.comments = ast.comments;
 	}
 
