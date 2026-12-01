@@ -68,7 +68,7 @@ export interface ParserDirectiveNode extends DockerNodeBase {
 /**
  * A whitespace-delimited token. For arguments derived from a JSON (exec
  * form) array, `value` is the raw source text between the double quotes
- * (JSON escapes such as `b` are not decoded) while the offsets still
+ * (JSON escapes such as `\b` are not decoded) while the offsets still
  * include the enclosing double quotes.
  */
 export interface ArgumentNode extends DockerNodeBase {

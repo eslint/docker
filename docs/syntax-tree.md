@@ -30,8 +30,9 @@ Lines and columns are 1-based.
 
 An instruction that uses line continuations (`\`) spans all of its
 physical lines. Its argument tokens have the continuations resolved: each
-token is a single whitespace-delimited word with offsets pointing at the
-physical line it appears on.
+token is a single whitespace-delimited word. A token that a continuation
+splits starts on one physical line and ends on a later one, so its offsets
+can span multiple lines.
 
 ## Dockerfile
 
@@ -59,8 +60,9 @@ interface ParserDirective extends DockerNodeBase {
 }
 ```
 
-Dockerfile comments must begin at the start of a line; a `#` after an
-instruction is part of its arguments.
+A Dockerfile comment is a line whose first non-whitespace character is
+`#`, so whitespace may precede it; a `#` after an instruction is part of
+its arguments.
 
 ## Instructions
 
