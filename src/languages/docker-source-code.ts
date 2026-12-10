@@ -61,7 +61,6 @@ export class DockerFileSourceCode extends TextSourceCodeBase<{
 
 	#parents = new Map<DockerNode, DockerNode>();
 	#steps: VisitNodeStep[] | null = null;
-	#lineOffsets: number[] | null = null;
 	#inlineConfigComments: CommentNode[] | null = null;
 
 	/**
@@ -76,66 +75,37 @@ export class DockerFileSourceCode extends TextSourceCodeBase<{
 	}
 
 	/**
-	 * Character offsets at which each line starts, computed on first
-	 * access.
-	 * @returns The offset of the start of each line, in line order.
-	 */
-	get #lineStarts(): number[] {
-		if (!this.#lineOffsets) {
-			const offsets = [0];
-
-			for (let i = 0; i < this.text.length; i++) {
-				// LF, CRLF, and a standalone CR each end a line, matching
-				// the parser's createPositionConverter().
-				if (
-					this.text[i] === "\n" ||
-					(this.text[i] === "\r" && this.text[i + 1] !== "\n")
-				) {
-					offsets.push(i + 1);
-				}
-			}
-
-			this.#lineOffsets = offsets;
-		}
-
-		return this.#lineOffsets;
-	}
-
-	/**
-	 * Converts a character offset into a 1-based line/column pair.
-	 * @param index The character offset to convert.
-	 * @returns The 1-based line and column of the offset.
-	 */
-	#locFromIndex(index: number): { line: number; column: number } {
-		const lineStarts = this.#lineStarts;
-		let low = 0;
-		let high = lineStarts.length - 1;
-
-		while (low < high) {
-			const mid = (low + high + 1) >> 1;
-
-			if ((lineStarts[mid] as number) <= index) {
-				low = mid;
-			} else {
-				high = mid - 1;
-			}
-		}
-
-		return {
-			line: low + 1,
-			column: index - (lineStarts[low] as number) + 1,
-		};
-	}
-
-	/**
 	 * Returns the location of a node.
 	 * @param node The node to locate.
 	 * @returns The 1-based start and end line/column of the node.
 	 */
 	getLoc(node: DockerNode): SourceLocation {
+		// `TextSourceCodeBase#getLocFromIndex()` uses the root location as
+		// its reference. Compute it directly here to avoid infinite
+		// recursion. The root always spans the whole text.
+		if (node === this.ast) {
+			const lines = this.lines;
+
+			return {
+				start: {
+					line: 1,
+					column: 1,
+				},
+				end: {
+					line: lines.length,
+					// The non-null assertion is safe because `this.lines`
+					// contains at least one line, even for empty input.
+					column: lines.at(-1)!.length + 1,
+				},
+			};
+		}
+
+		// Line endings are split with the `lineEndingPattern` passed to the
+		// base class, so LF, CRLF, and a standalone CR each end a line,
+		// matching the parser's createPositionConverter().
 		return {
-			start: this.#locFromIndex(node.start),
-			end: this.#locFromIndex(node.end),
+			start: this.getLocFromIndex(node.start),
+			end: this.getLocFromIndex(node.end),
 		};
 	}
 

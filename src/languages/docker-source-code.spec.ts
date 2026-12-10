@@ -86,6 +86,50 @@ describe("DockerFileSourceCode", () => {
 			]);
 		});
 
+		it("should locate an empty file at line 1, column 1", () => {
+			const sourceCode = createSourceCode("");
+
+			expect(sourceCode.getLoc(sourceCode.ast)).toEqual({
+				start: { line: 1, column: 1 },
+				end: { line: 1, column: 1 },
+			});
+		});
+
+		it("should end the file after the last character on the last line", () => {
+			const sourceCode = createSourceCode("FROM alpine\r\nRUN echo hi");
+
+			expect(sourceCode.getLoc(sourceCode.ast)).toEqual({
+				start: { line: 1, column: 1 },
+				end: { line: 2, column: 12 },
+			});
+		});
+
+		it("should end the file at column 1 after a trailing line ending", () => {
+			for (const text of [
+				"FROM alpine\n",
+				"FROM alpine\r\n",
+				"FROM alpine\r",
+			]) {
+				const sourceCode = createSourceCode(text);
+
+				expect(sourceCode.getLoc(sourceCode.ast)).toEqual({
+					start: { line: 1, column: 1 },
+					end: { line: 2, column: 1 },
+				});
+			}
+		});
+
+		it("should locate a node that ends at the end of the file", () => {
+			const text = "FROM alpine\rRUN echo hi";
+			const sourceCode = createSourceCode(text);
+			const run = sourceCode.ast.body[1] as RunInstructionNode;
+
+			expect(sourceCode.getLoc(run)).toEqual({
+				start: { line: 2, column: 1 },
+				end: { line: 2, column: 12 },
+			});
+		});
+
 		it("should count CRLF as a single line ending", () => {
 			const text = "FROM alpine\r\nRUN echo hi\r\n";
 			const sourceCode = createSourceCode(text);
