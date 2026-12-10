@@ -5,6 +5,7 @@
  * @author Claude Fable 5
  */
 
+import type { LanguageOptions } from "@eslint/core";
 import type {
 	CustomRuleDefinitionType,
 	CustomRuleTypeDefinitions,
@@ -341,9 +342,10 @@ export type DockerNode =
 // Language options
 //------------------------------------------------------------------------------
 
-export interface DockerFileLanguageOptions {
-	[key: string]: unknown;
-}
+/**
+ * Language options. There are none yet.
+ */
+export type DockerFileLanguageOptions = LanguageOptions;
 
 //------------------------------------------------------------------------------
 // Rules
