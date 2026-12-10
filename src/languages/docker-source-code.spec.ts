@@ -129,6 +129,14 @@ describe("DockerFileSourceCode", () => {
 			expect(second).toEqual(first);
 		});
 
+		it("should pass only the node to visitor functions", () => {
+			const sourceCode = createSourceCode("FROM node:20\n");
+
+			for (const step of sourceCode.traverse()) {
+				expect(step.args).toEqual([step.target]);
+			}
+		});
+
 		it("should visit shell form tokens", () => {
 			const sourceCode = createSourceCode("RUN echo hi\n");
 			const types = [...sourceCode.traverse()]

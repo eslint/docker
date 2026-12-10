@@ -200,7 +200,7 @@ export class DockerFileSourceCode extends TextSourceCodeBase<{
 				new VisitNodeStep({
 					target: node,
 					phase: 1,
-					args: [node, parent],
+					args: [node],
 				}),
 			);
 
@@ -222,7 +222,7 @@ export class DockerFileSourceCode extends TextSourceCodeBase<{
 				new VisitNodeStep({
 					target: node,
 					phase: 2,
-					args: [node, parent],
+					args: [node],
 				}),
 			);
 		};
