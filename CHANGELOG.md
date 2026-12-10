@@ -1,0 +1,19 @@
+# Changelog
+
+## 0.1.0 (2026-12-10)
+
+
+### Features
+
+* add consistent-instruction-casing rule ([#5](https://github.com/eslint/docker/issues/5)) ([9d17db2](https://github.com/eslint/docker/commit/9d17db2b76a678861066b58c83d4b4d164782398))
+* add dockerfile language ([#3](https://github.com/eslint/docker/issues/3)) ([acbcdd2](https://github.com/eslint/docker/commit/acbcdd253464ccdf679c6ab6736a6d3060d6451a))
+* add Dockerfile parser ([#2](https://github.com/eslint/docker/issues/2)) ([3ce8b2f](https://github.com/eslint/docker/commit/3ce8b2f3cc0147dcb3c5139d78b6afc9e916efa8))
+* add no-apt-get-upgrade rule ([#6](https://github.com/eslint/docker/issues/6)) ([c4d8f0e](https://github.com/eslint/docker/commit/c4d8f0e0e0ca1c542d07f9801ade76561c992c00))
+* add no-cd-in-run rule ([#7](https://github.com/eslint/docker/issues/7)) ([e671d50](https://github.com/eslint/docker/commit/e671d50bd45ef8d7e5e87eb6039d9364efc39dc9))
+* add no-duplicate-instructions rule ([#8](https://github.com/eslint/docker/issues/8)) ([a45f90d](https://github.com/eslint/docker/commit/a45f90d629809b2c761ede8b78c12467d45dfab8))
+* add no-maintainer rule ([#9](https://github.com/eslint/docker/issues/9)) ([c48f0cd](https://github.com/eslint/docker/commit/c48f0cd743744e20093d122f87abac4dcccf3385))
+* add no-sudo rule ([#10](https://github.com/eslint/docker/issues/10)) ([c15c19d](https://github.com/eslint/docker/commit/c15c19d34d73bafd4a73c45c316c0546c6b0a1bc))
+* add prefer-copy-over-add rule ([#11](https://github.com/eslint/docker/issues/11)) ([aba21f9](https://github.com/eslint/docker/commit/aba21f95c13f1613ddfc7522c1acb54f15ee0d2d))
+* add prefer-exec-form rule ([#12](https://github.com/eslint/docker/issues/12)) ([52a065d](https://github.com/eslint/docker/commit/52a065d2260a303e929b5dd3e280e1e0a41b3e5b))
+* add require-absolute-workdir rule ([#13](https://github.com/eslint/docker/issues/13)) ([a95123d](https://github.com/eslint/docker/commit/a95123d892929b72ec6244a8582982e493106bd7))
+* add require-image-tag rule ([#14](https://github.com/eslint/docker/issues/14)) ([4bb388a](https://github.com/eslint/docker/commit/4bb388aa4bfc5ac7df60db8abacb5053ffac5e73))
