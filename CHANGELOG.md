@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.2.0](https://github.com/eslint/docker/compare/docker-v0.1.0...docker-v0.2.0) (2026-12-11)
+
+
+### ⚠ BREAKING CHANGES
+
+* `docker/recommended` no longer sets `files` or `language`. Add `files` and `language: "docker/dockerfile"` to the config object that extends it.
+* Stop passing parent to visitor functions during traversal ([#20](https://github.com/eslint/docker/issues/20))
+
+### Bug Fixes
+
+* `validateLanguageOptions` type signature ([#19](https://github.com/eslint/docker/issues/19)) ([3c60042](https://github.com/eslint/docker/commit/3c6004205835f104a34cf4aa4695057afaedf86d))
+* Remove files and language from recommended config ([#24](https://github.com/eslint/docker/issues/24)) ([6de8377](https://github.com/eslint/docker/commit/6de837728203b2c6e7ed0e643bdccd134499ac5e))
+* Stop passing parent to visitor functions during traversal ([#20](https://github.com/eslint/docker/issues/20)) ([09a7f5b](https://github.com/eslint/docker/commit/09a7f5be6a7b9c212d62d517ff24f3bc5d63ff59))
+
 ## 0.1.0 (2026-12-10)
 
 
