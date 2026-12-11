@@ -5,6 +5,7 @@
 
 import { describe, expect, it } from "vitest";
 import { Linter } from "eslint";
+import { defineConfig } from "eslint/config";
 import docker from "../src/index.js";
 
 const baseConfig = {
@@ -148,11 +149,27 @@ describe("plugin integration", () => {
 });
 
 describe("recommended configuration", () => {
-	it("should be usable directly with the Linter", () => {
+	// Mirrors the setup documented in the README: the recommended config
+	// supplies only rules, so files and language are set by the user.
+	const recommendedConfig = defineConfig([
+		{
+			files: [
+				"**/Dockerfile",
+				"**/Dockerfile.*",
+				"**/*.dockerfile",
+				"**/Containerfile",
+			],
+			plugins: { docker },
+			language: "docker/dockerfile",
+			extends: ["docker/recommended"],
+		},
+	]);
+
+	it("should be usable with the Linter", () => {
 		const linter = new Linter();
 		const messages = linter.verify(
 			"FROM node\n",
-			[docker.configs.recommended] as never,
+			recommendedConfig as never,
 			"Dockerfile",
 		);
 
@@ -175,7 +192,7 @@ describe("recommended configuration", () => {
 		]) {
 			const messages = linter.verify(
 				"FROM node\n",
-				[docker.configs.recommended] as never,
+				recommendedConfig as never,
 				filename,
 			);
 
@@ -195,7 +212,7 @@ describe("recommended configuration", () => {
 		// default JavaScript language, so use valid JavaScript here.
 		const messages = linter.verify(
 			'const image = "FROM node";\n',
-			[docker.configs.recommended] as never,
+			recommendedConfig as never,
 			"script.js",
 		);
 
@@ -213,7 +230,7 @@ describe("recommended configuration", () => {
 		].join("\n");
 		const messages = linter.verify(
 			code,
-			[docker.configs.recommended] as never,
+			recommendedConfig as never,
 			"Dockerfile",
 		);
 		const ruleIds = new Set(messages.map(message => message.ruleId));

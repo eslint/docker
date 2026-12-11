@@ -39,6 +39,7 @@ export default defineConfig([
 			"**/Containerfile",
 		],
 		plugins: { docker },
+		language: "docker/dockerfile",
 		extends: ["docker/recommended"],
 	},
 ]);
