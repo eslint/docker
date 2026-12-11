@@ -13,7 +13,7 @@ import docker from "../src/index.js";
  * @returns The fix report, including the fixed code and the remaining
  * messages.
  */
-function fix(code: string, rules: Record<string, unknown>): Linter.FixReport {
+function fix(code: string, rules: Linter.RulesRecord): Linter.FixReport {
 	const linter = new Linter();
 
 	return linter.verifyAndFix(
@@ -23,9 +23,9 @@ function fix(code: string, rules: Record<string, unknown>): Linter.FixReport {
 				files: ["**/Dockerfile"],
 				plugins: { docker },
 				language: "docker/dockerfile",
-				rules: rules as never,
+				rules,
 			},
-		] as never,
+		],
 		"Dockerfile",
 	);
 }

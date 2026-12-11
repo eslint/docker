@@ -11,12 +11,11 @@ const ruleTester = new RuleTester({
 		docker: {
 			languages: { dockerfile: new DockerFileLanguage() },
 		},
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any -- plugin shape is validated by ESLint at runtime.
-	} as any,
+	},
 	language: "docker/dockerfile",
 });
 
-ruleTester.run("no-cd-in-run", rule as never, {
+ruleTester.run("no-cd-in-run", rule, {
 	valid: [
 		"WORKDIR /app\nRUN make",
 		"RUN echo cd",

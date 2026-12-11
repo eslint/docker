@@ -12,7 +12,7 @@ const baseConfig = {
 	files: ["**/Dockerfile"],
 	plugins: { docker },
 	language: "docker/dockerfile",
-} as const;
+} satisfies Linter.Config;
 
 /**
  * Lints Dockerfile code with the plugin loaded.
@@ -22,7 +22,7 @@ const baseConfig = {
  */
 function lint(
 	code: string,
-	rules: Record<string, unknown> = {},
+	rules: Linter.RulesRecord = {},
 ): Linter.LintMessage[] {
 	const linter = new Linter();
 
@@ -31,9 +31,9 @@ function lint(
 		[
 			{
 				...baseConfig,
-				rules: rules as never,
+				rules,
 			},
-		] as never,
+		],
 		"Dockerfile",
 	);
 }
@@ -151,6 +151,7 @@ describe("plugin integration", () => {
 describe("recommended configuration", () => {
 	// Mirrors the setup documented in the README: the recommended config
 	// supplies only rules, so files and language are set by the user.
+	// `npm run typecheck` fails here if the plugin isn't a valid `Plugin`.
 	const recommendedConfig = defineConfig([
 		{
 			files: [
@@ -165,11 +166,11 @@ describe("recommended configuration", () => {
 		},
 	]);
 
-	it("should be usable with the Linter", () => {
+	it("should be usable with defineConfig() without type casts", () => {
 		const linter = new Linter();
 		const messages = linter.verify(
 			"FROM node\n",
-			recommendedConfig as never,
+			recommendedConfig,
 			"Dockerfile",
 		);
 
@@ -192,7 +193,7 @@ describe("recommended configuration", () => {
 		]) {
 			const messages = linter.verify(
 				"FROM node\n",
-				recommendedConfig as never,
+				recommendedConfig,
 				filename,
 			);
 
@@ -212,7 +213,7 @@ describe("recommended configuration", () => {
 		// default JavaScript language, so use valid JavaScript here.
 		const messages = linter.verify(
 			'const image = "FROM node";\n',
-			recommendedConfig as never,
+			recommendedConfig,
 			"script.js",
 		);
 
@@ -228,11 +229,7 @@ describe("recommended configuration", () => {
 			"CMD npm start",
 			"",
 		].join("\n");
-		const messages = linter.verify(
-			code,
-			recommendedConfig as never,
-			"Dockerfile",
-		);
+		const messages = linter.verify(code, recommendedConfig, "Dockerfile");
 		const ruleIds = new Set(messages.map(message => message.ruleId));
 
 		expect(ruleIds).toContain("docker/consistent-instruction-casing");

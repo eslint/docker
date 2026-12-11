@@ -8,6 +8,7 @@
 //------------------------------------------------------------------------------
 // Plugin
 //------------------------------------------------------------------------------
+import type { Plugin } from "@eslint/core";
 import { DockerFileLanguage } from "./languages/docker-language.js";
 import consistentInstructionCasing from "./rules/consistent-instruction-casing.js";
 import noAptGetUpgrade from "./rules/no-apt-get-upgrade.js";
@@ -58,10 +59,10 @@ const plugin = {
 				"docker/prefer-exec-form": "warn",
 				"docker/require-absolute-workdir": "error",
 				"docker/require-image-tag": "error",
-			} as const,
+			},
 		},
 	},
-};
+} satisfies Plugin;
 
 //------------------------------------------------------------------------------
 // Exports

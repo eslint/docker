@@ -11,12 +11,11 @@ const ruleTester = new RuleTester({
 		docker: {
 			languages: { dockerfile: new DockerFileLanguage() },
 		},
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any -- plugin shape is validated by ESLint at runtime.
-	} as any,
+	},
 	language: "docker/dockerfile",
 });
 
-ruleTester.run("no-apt-get-upgrade", rule as never, {
+ruleTester.run("no-apt-get-upgrade", rule, {
 	valid: [
 		"RUN apt-get update",
 		"RUN apt-get update && apt-get install -y git",
@@ -68,7 +67,7 @@ ruleTester.run("no-apt-get-upgrade", rule as never, {
 			code,
 			errors: [
 				{
-					messageId: "noUpgrade" as const,
+					messageId: "noUpgrade",
 					data: { command: "apt-get", subcommand: "upgrade" },
 				},
 			],

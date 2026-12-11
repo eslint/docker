@@ -11,12 +11,11 @@ const ruleTester = new RuleTester({
 		docker: {
 			languages: { dockerfile: new DockerFileLanguage() },
 		},
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any -- plugin shape is validated by ESLint at runtime.
-	} as any,
+	},
 	language: "docker/dockerfile",
 });
 
-ruleTester.run("require-image-tag", rule as never, {
+ruleTester.run("require-image-tag", rule, {
 	valid: [
 		"FROM node:20",
 		"FROM node:20-alpine AS base",
