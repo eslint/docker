@@ -11,12 +11,11 @@ const ruleTester = new RuleTester({
 		docker: {
 			languages: { dockerfile: new DockerFileLanguage() },
 		},
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any -- plugin shape is validated by ESLint at runtime.
-	} as any,
+	},
 	language: "docker/dockerfile",
 });
 
-ruleTester.run("prefer-exec-form", rule as never, {
+ruleTester.run("prefer-exec-form", rule, {
 	valid: [
 		'CMD ["node", "app.js"]',
 		'ENTRYPOINT ["/docker-entrypoint.sh"]',

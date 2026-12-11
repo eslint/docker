@@ -12,10 +12,7 @@ import docker from "../src/index.js";
  * @param rules The rule configuration to use.
  * @returns The lint messages.
  */
-function lint(
-	code: string,
-	rules: Record<string, unknown>,
-): Linter.LintMessage[] {
+function lint(code: string, rules: Linter.RulesRecord): Linter.LintMessage[] {
 	const linter = new Linter();
 
 	return linter.verify(
@@ -25,9 +22,9 @@ function lint(
 				files: ["**/Dockerfile"],
 				plugins: { docker },
 				language: "docker/dockerfile",
-				rules: rules as never,
+				rules,
 			},
-		] as never,
+		],
 		"Dockerfile",
 	);
 }
@@ -98,7 +95,7 @@ describe("disable directives", () => {
 					},
 					rules: { "docker/no-maintainer": "error" },
 				},
-			] as never,
+			],
 			"Dockerfile",
 		);
 

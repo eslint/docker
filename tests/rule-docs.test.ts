@@ -58,7 +58,7 @@ function lint(code: string): Linter.LintMessage[] {
 				plugins: { docker },
 				language: "docker/dockerfile",
 			},
-		] as never,
+		],
 		"Dockerfile",
 	);
 }

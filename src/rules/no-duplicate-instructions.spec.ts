@@ -11,12 +11,11 @@ const ruleTester = new RuleTester({
 		docker: {
 			languages: { dockerfile: new DockerFileLanguage() },
 		},
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any -- plugin shape is validated by ESLint at runtime.
-	} as any,
+	},
 	language: "docker/dockerfile",
 });
 
-ruleTester.run("no-duplicate-instructions", rule as never, {
+ruleTester.run("no-duplicate-instructions", rule, {
 	valid: [
 		'FROM node:20\nCMD ["node", "app.js"]',
 		'FROM node:20\nENTRYPOINT ["node"]\nCMD ["app.js"]',

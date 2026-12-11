@@ -11,12 +11,11 @@ const ruleTester = new RuleTester({
 		docker: {
 			languages: { dockerfile: new DockerFileLanguage() },
 		},
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any -- plugin shape is validated by ESLint at runtime.
-	} as any,
+	},
 	language: "docker/dockerfile",
 });
 
-ruleTester.run("consistent-instruction-casing", rule as never, {
+ruleTester.run("consistent-instruction-casing", rule, {
 	valid: [
 		"FROM node:20",
 		"FROM node:20 AS base\nRUN echo hi",
