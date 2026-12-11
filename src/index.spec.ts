@@ -63,12 +63,12 @@ describe("plugin", () => {
 			expect(recommended.plugins).toHaveProperty("docker", plugin);
 		});
 
-		it("should use the dockerfile language for Dockerfiles", () => {
-			expect(recommended.language).toBe("docker/dockerfile");
-			expect(recommended.files).toContain("**/Dockerfile");
-			expect(recommended.files).toContain("**/Dockerfile.*");
-			expect(recommended.files).toContain("**/*.dockerfile");
-			expect(recommended.files).toContain("**/Containerfile");
+		it("should not specify files or a language", () => {
+			expect(Object.keys(recommended).sort()).toEqual([
+				"name",
+				"plugins",
+				"rules",
+			]);
 		});
 
 		it("should configure every rule", () => {

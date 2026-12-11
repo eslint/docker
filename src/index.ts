@@ -46,13 +46,6 @@ const plugin = {
 	configs: {
 		recommended: {
 			name: "docker/recommended",
-			files: [
-				"**/Dockerfile",
-				"**/Dockerfile.*",
-				"**/*.dockerfile",
-				"**/Containerfile",
-			],
-			language: "docker/dockerfile",
 			plugins: {},
 			rules: {
 				"docker/consistent-instruction-casing": "error",
