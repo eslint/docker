@@ -41,7 +41,9 @@ export class DockerFileLanguage implements Language<{
 	 * so this accepts anything.
 	 * @param _languageOptions The language options to validate.
 	 */
-	validateLanguageOptions(_languageOptions: DockerFileLanguageOptions): void {
+	validateLanguageOptions(
+		_languageOptions?: DockerFileLanguageOptions,
+	): void {
 		// The Docker language currently has no options. By convention,
 		// unknown language options are ignored rather than rejected.
 	}

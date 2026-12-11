@@ -20,6 +20,13 @@ describe("DockerFileLanguage", () => {
 	});
 
 	describe("validateLanguageOptions", () => {
+		it("should accept omitted and undefined language options", () => {
+			expect(() => language.validateLanguageOptions()).not.toThrow();
+			expect(() =>
+				language.validateLanguageOptions(undefined),
+			).not.toThrow();
+		});
+
 		it("should accept an empty object", () => {
 			expect(() => language.validateLanguageOptions({})).not.toThrow();
 		});
