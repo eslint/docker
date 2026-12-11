@@ -343,9 +343,11 @@ export type DockerNode =
 //------------------------------------------------------------------------------
 
 /**
- * Language options. There are none yet.
+ * Language options. There are none yet. This is an interface rather than a
+ * type alias so consumers can augment it.
  */
-export type DockerFileLanguageOptions = LanguageOptions;
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type -- allow augmentation
+export interface DockerFileLanguageOptions extends LanguageOptions {}
 
 //------------------------------------------------------------------------------
 // Rules
