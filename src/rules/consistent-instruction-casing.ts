@@ -22,8 +22,10 @@ import type {
 const rule: DockerRuleDefinition<{ MessageIds: "expectedUppercase" }> = {
 	meta: {
 		type: "layout",
+		languages: ["docker/dockerfile"],
 		docs: {
 			description: "Require instruction keywords to be uppercase",
+			dialects: ["Dockerfile"],
 			recommended: true,
 			url: "https://github.com/eslint/docker/blob/main/docs/rules/consistent-instruction-casing.md",
 		},

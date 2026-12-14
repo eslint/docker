@@ -18,9 +18,11 @@ const rule: DockerRuleDefinition<{
 }> = {
 	meta: {
 		type: "problem",
+		languages: ["docker/dockerfile"],
 		docs: {
 			description:
 				"Require base images to be pinned to an explicit tag or digest",
+			dialects: ["Dockerfile"],
 			recommended: true,
 			url: "https://github.com/eslint/docker/blob/main/docs/rules/require-image-tag.md",
 		},

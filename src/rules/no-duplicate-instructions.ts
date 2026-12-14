@@ -22,9 +22,11 @@ const SINGLETON_KEYWORDS = new Set(["CMD", "ENTRYPOINT", "HEALTHCHECK"]);
 const rule: DockerRuleDefinition<{ MessageIds: "duplicateInstruction" }> = {
 	meta: {
 		type: "problem",
+		languages: ["docker/dockerfile"],
 		docs: {
 			description:
 				"Disallow multiple `CMD`, `ENTRYPOINT`, or `HEALTHCHECK` instructions in the same stage",
+			dialects: ["Dockerfile"],
 			recommended: true,
 			url: "https://github.com/eslint/docker/blob/main/docs/rules/no-duplicate-instructions.md",
 		},

@@ -32,9 +32,11 @@ const rule: DockerRuleDefinition<{
 }> = {
 	meta: {
 		type: "suggestion",
+		languages: ["docker/dockerfile"],
 		docs: {
 			description:
 				"Disallow `cd` in `RUN` instructions in favor of `WORKDIR`",
+			dialects: ["Dockerfile"],
 			recommended: true,
 			url: "https://github.com/eslint/docker/blob/main/docs/rules/no-cd-in-run.md",
 		},
