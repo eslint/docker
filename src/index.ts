@@ -38,7 +38,7 @@ const plugin = {
 	meta: {
 		name: "@eslint/docker",
 		namespace: "docker",
-		version: "0.2.0", // x-release-please-version
+		version: "1.0.0", // x-release-please-version
 	},
 	languages: {
 		dockerfile: new DockerFileLanguage(),

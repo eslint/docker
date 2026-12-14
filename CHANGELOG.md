@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.0.0](https://github.com/eslint/docker/compare/docker-v0.2.0...docker-v1.0.0) (2026-12-14)
+
+
+### ⚠ BREAKING CHANGES
+
+* Add language and dialect metadata to Docker rules ([#28](https://github.com/eslint/docker/issues/28))
+
+### Bug Fixes
+
+* Add language and dialect metadata to Docker rules ([#28](https://github.com/eslint/docker/issues/28)) ([fce74b2](https://github.com/eslint/docker/commit/fce74b229bc3639fa264daf7548fac91d251e226))
+
 ## [0.2.0](https://github.com/eslint/docker/compare/docker-v0.1.0...docker-v0.2.0) (2026-12-11)
 
 
