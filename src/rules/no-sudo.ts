@@ -18,8 +18,10 @@ import type { DockerNode, DockerRuleDefinition } from "../types.js";
 const rule: DockerRuleDefinition<{ MessageIds: "noSudo" }> = {
 	meta: {
 		type: "problem",
+		languages: ["docker/dockerfile"],
 		docs: {
 			description: "Disallow `sudo` in `RUN` instructions",
+			dialects: ["Dockerfile"],
 			recommended: true,
 			url: "https://github.com/eslint/docker/blob/main/docs/rules/no-sudo.md",
 		},

@@ -83,8 +83,10 @@ function unquote(
 const rule: DockerRuleDefinition<{ MessageIds: "expectedAbsolute" }> = {
 	meta: {
 		type: "problem",
+		languages: ["docker/dockerfile"],
 		docs: {
 			description: "Require `WORKDIR` paths to be absolute",
+			dialects: ["Dockerfile"],
 			recommended: true,
 			url: "https://github.com/eslint/docker/blob/main/docs/rules/require-absolute-workdir.md",
 		},

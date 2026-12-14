@@ -116,9 +116,11 @@ interface StageInfo {
 const rule: DockerRuleDefinition<{ MessageIds: "useExecForm" }> = {
 	meta: {
 		type: "suggestion",
+		languages: ["docker/dockerfile"],
 		docs: {
 			description:
 				"Require the exec (JSON array) form for `CMD` and `ENTRYPOINT`",
+			dialects: ["Dockerfile"],
 			recommended: true,
 			url: "https://github.com/eslint/docker/blob/main/docs/rules/prefer-exec-form.md",
 		},

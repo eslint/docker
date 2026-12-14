@@ -206,8 +206,10 @@ const ASSIGNMENT = /^[A-Za-z_][A-Za-z0-9_]*=/u;
 const rule: DockerRuleDefinition<{ MessageIds: "noUpgrade" }> = {
 	meta: {
 		type: "problem",
+		languages: ["docker/dockerfile"],
 		docs: {
 			description: "Disallow `apt-get upgrade` in `RUN` instructions",
+			dialects: ["Dockerfile"],
 			recommended: true,
 			url: "https://github.com/eslint/docker/blob/main/docs/rules/no-apt-get-upgrade.md",
 		},

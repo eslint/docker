@@ -20,8 +20,10 @@ import type {
 const rule: DockerRuleDefinition<{ MessageIds: "useLabel" }> = {
 	meta: {
 		type: "problem",
+		languages: ["docker/dockerfile"],
 		docs: {
 			description: "Disallow the deprecated `MAINTAINER` instruction",
+			dialects: ["Dockerfile"],
 			recommended: true,
 			url: "https://github.com/eslint/docker/blob/main/docs/rules/no-maintainer.md",
 		},

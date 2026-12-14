@@ -58,9 +58,11 @@ const rule: DockerRuleDefinition<{
 }> = {
 	meta: {
 		type: "suggestion",
+		languages: ["docker/dockerfile"],
 		docs: {
 			description:
 				"Require `COPY` instead of `ADD` for local files and directories",
+			dialects: ["Dockerfile"],
 			recommended: true,
 			url: "https://github.com/eslint/docker/blob/main/docs/rules/prefer-copy-over-add.md",
 		},
