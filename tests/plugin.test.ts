@@ -151,7 +151,7 @@ describe("plugin integration", () => {
 describe("recommended configuration", () => {
 	// Mirrors the setup documented in the README: the recommended config
 	// supplies only rules, so files and language are set by the user.
-	// `npm run typecheck` fails here if the plugin isn't a valid `Plugin`.
+	// `npm run test:types` fails here if the plugin isn't a valid `Plugin`.
 	const recommendedConfig = defineConfig([
 		{
 			files: [
