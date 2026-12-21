@@ -21,6 +21,7 @@ jobs:
             - run: npm install
             - run: npm run fmt:check
             - run: npm run lint
+            - run: npm run lint:unused
 
     test:
         name: Test (Node ${{ matrix.node }} on ${{ matrix.os }})
@@ -59,3 +60,14 @@ jobs:
                   node-version: "lts/*"
             - run: npm install
             - run: npm run test:types
+
+    are_the_types_wrong:
+        name: Are the types wrong?
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: "lts/*"
+            - run: npm install
+            - run: npm run lint:types
