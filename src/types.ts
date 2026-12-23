@@ -359,8 +359,6 @@ export interface DockerFileLanguageOptions extends LanguageOptions {}
  */
 export type DockerRuleVisitor = CustomRuleVisitorWithExit<{
 	Dockerfile?(node: DockerfileNode): void;
-	Comment?(node: CommentNode): void;
-	ParserDirective?(node: ParserDirectiveNode): void;
 	FromInstruction?(node: FromInstructionNode): void;
 	RunInstruction?(node: RunInstructionNode): void;
 	CmdInstruction?(node: CmdInstructionNode): void;
