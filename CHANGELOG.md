@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.0.0](https://github.com/eslint/docker/compare/docker-v0.2.0...docker-v1.0.0) (2026-12-26)
+
+
+### ⚠ BREAKING CHANGES
+
+* Add language and dialect metadata to Docker rules ([#28](https://github.com/eslint/docker/issues/28))
+
+### Bug Fixes
+
+* Add language and dialect metadata to Docker rules ([#28](https://github.com/eslint/docker/issues/28)) ([fce74b2](https://github.com/eslint/docker/commit/fce74b229bc3639fa264daf7548fac91d251e226))
+* allow selectors as keys in `DockerRuleVisitor` ([#33](https://github.com/eslint/docker/issues/33)) ([0c2ca16](https://github.com/eslint/docker/commit/0c2ca16e7a6a8953d62fbc679e83c92af5efb2b1))
+
 ## [0.2.0](https://github.com/eslint/docker/compare/docker-v0.1.0...docker-v0.2.0) (2026-12-11)
 
 
