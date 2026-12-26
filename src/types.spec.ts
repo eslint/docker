@@ -7,6 +7,7 @@ import { INSTRUCTION_TYPES } from "./types.js";
 import type {
 	DockerNode,
 	DockerRuleDefinition,
+	DockerRuleVisitor,
 	DockerfileNode,
 	FromInstructionNode,
 	InstructionNode,
@@ -58,5 +59,19 @@ describe("types", () => {
 		expect(
 			INSTRUCTION_TYPES.every(type => type.endsWith("Instruction")),
 		).toBe(true);
+	});
+
+	it("should not declare visitors for untraversed nodes", () => {
+		type DeclaredVisitors = {
+			[
+				Key in keyof DockerRuleVisitor as string extends Key
+					? never
+					: Key
+			]: DockerRuleVisitor[Key];
+		};
+
+		expectTypeOf<DeclaredVisitors>().toHaveProperty("Dockerfile");
+		expectTypeOf<DeclaredVisitors>().not.toHaveProperty("Comment");
+		expectTypeOf<DeclaredVisitors>().not.toHaveProperty("ParserDirective");
 	});
 });
