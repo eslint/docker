@@ -7,9 +7,12 @@ import { INSTRUCTION_TYPES } from "./types.js";
 import type {
 	DockerNode,
 	DockerRuleDefinition,
+	DockerRuleVisitor,
 	DockerfileNode,
+	FlagNode,
 	FromInstructionNode,
 	InstructionNode,
+	RunInstructionNode,
 	ShellFormNode,
 } from "./types.js";
 
@@ -49,6 +52,25 @@ describe("types", () => {
 		expectTypeOf<
 			DockerRuleDefinition<{ MessageIds: "oops" }>
 		>().toHaveProperty("create");
+	});
+
+	it("should allow selectors as visitor keys", () => {
+		const visitor = {
+			RunInstruction(node) {
+				expectTypeOf(node).toEqualTypeOf<RunInstructionNode>();
+			},
+			"RunInstruction:exit"(node) {
+				expectTypeOf(node).toEqualTypeOf<RunInstructionNode>();
+			},
+			"RunInstruction > ShellForm"(node: ShellFormNode) {
+				expectTypeOf(node).toEqualTypeOf<ShellFormNode>();
+			},
+			"Flag[name='platform']:exit"(node: FlagNode) {
+				expectTypeOf(node).toEqualTypeOf<FlagNode>();
+			},
+		} satisfies DockerRuleVisitor;
+
+		expectTypeOf(visitor).toExtend<DockerRuleVisitor>();
 	});
 
 	it("should list every instruction node type exactly once", () => {

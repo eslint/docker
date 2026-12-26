@@ -5,7 +5,7 @@
  * @author Claude Fable 5
  */
 
-import type { LanguageOptions } from "@eslint/core";
+import type { LanguageOptions, RuleVisitor } from "@eslint/core";
 import type {
 	CustomRuleDefinitionType,
 	CustomRuleTypeDefinitions,
@@ -354,40 +354,43 @@ export interface DockerFileLanguageOptions extends LanguageOptions {}
 //------------------------------------------------------------------------------
 
 /**
- * Visitor object for Dockerfile rules. Keys are node types, optionally with
- * an `:exit` suffix.
+ * Visitor object for Dockerfile rules. Keys are node types or other
+ * selectors, optionally with an `:exit` suffix.
  */
-export type DockerRuleVisitor = CustomRuleVisitorWithExit<{
-	Dockerfile?(node: DockerfileNode): void;
-	Comment?(node: CommentNode): void;
-	ParserDirective?(node: ParserDirectiveNode): void;
-	FromInstruction?(node: FromInstructionNode): void;
-	RunInstruction?(node: RunInstructionNode): void;
-	CmdInstruction?(node: CmdInstructionNode): void;
-	EntrypointInstruction?(node: EntrypointInstructionNode): void;
-	ShellInstruction?(node: ShellInstructionNode): void;
-	CopyInstruction?(node: CopyInstructionNode): void;
-	AddInstruction?(node: AddInstructionNode): void;
-	EnvInstruction?(node: EnvInstructionNode): void;
-	ArgInstruction?(node: ArgInstructionNode): void;
-	LabelInstruction?(node: LabelInstructionNode): void;
-	WorkdirInstruction?(node: WorkdirInstructionNode): void;
-	UserInstruction?(node: UserInstructionNode): void;
-	ExposeInstruction?(node: ExposeInstructionNode): void;
-	VolumeInstruction?(node: VolumeInstructionNode): void;
-	StopsignalInstruction?(node: StopsignalInstructionNode): void;
-	HealthcheckInstruction?(node: HealthcheckInstructionNode): void;
-	OnbuildInstruction?(node: OnbuildInstructionNode): void;
-	MaintainerInstruction?(node: MaintainerInstructionNode): void;
-	GenericInstruction?(node: GenericInstructionNode): void;
-	Argument?(node: ArgumentNode): void;
-	Flag?(node: FlagNode): void;
-	KeyValuePair?(node: KeyValuePairNode): void;
-	ImageReference?(node: ImageReferenceNode): void;
-	StageName?(node: StageNameNode): void;
-	ShellForm?(node: ShellFormNode): void;
-	ExecForm?(node: ExecFormNode): void;
-}>;
+export interface DockerRuleVisitor
+	extends
+		RuleVisitor,
+		CustomRuleVisitorWithExit<{
+			Dockerfile?(node: DockerfileNode): void;
+			Comment?(node: CommentNode): void;
+			ParserDirective?(node: ParserDirectiveNode): void;
+			FromInstruction?(node: FromInstructionNode): void;
+			RunInstruction?(node: RunInstructionNode): void;
+			CmdInstruction?(node: CmdInstructionNode): void;
+			EntrypointInstruction?(node: EntrypointInstructionNode): void;
+			ShellInstruction?(node: ShellInstructionNode): void;
+			CopyInstruction?(node: CopyInstructionNode): void;
+			AddInstruction?(node: AddInstructionNode): void;
+			EnvInstruction?(node: EnvInstructionNode): void;
+			ArgInstruction?(node: ArgInstructionNode): void;
+			LabelInstruction?(node: LabelInstructionNode): void;
+			WorkdirInstruction?(node: WorkdirInstructionNode): void;
+			UserInstruction?(node: UserInstructionNode): void;
+			ExposeInstruction?(node: ExposeInstructionNode): void;
+			VolumeInstruction?(node: VolumeInstructionNode): void;
+			StopsignalInstruction?(node: StopsignalInstructionNode): void;
+			HealthcheckInstruction?(node: HealthcheckInstructionNode): void;
+			OnbuildInstruction?(node: OnbuildInstructionNode): void;
+			MaintainerInstruction?(node: MaintainerInstructionNode): void;
+			GenericInstruction?(node: GenericInstructionNode): void;
+			Argument?(node: ArgumentNode): void;
+			Flag?(node: FlagNode): void;
+			KeyValuePair?(node: KeyValuePairNode): void;
+			ImageReference?(node: ImageReferenceNode): void;
+			StageName?(node: StageNameNode): void;
+			ShellForm?(node: ShellFormNode): void;
+			ExecForm?(node: ExecFormNode): void;
+		}> {}
 
 export type DockerRuleDefinitionTypeOptions = {
 	LangOptions: DockerFileLanguageOptions;
