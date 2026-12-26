@@ -18,6 +18,6 @@ describe("configs", () => {
 	it("should type recommended rule severities as ESLint severities", () => {
 		expectTypeOf(
 			docker.configs.recommended.rules,
-		).toMatchTypeOf<Linter.RulesRecord>();
+		).toExtend<Linter.RulesRecord>();
 	});
 });

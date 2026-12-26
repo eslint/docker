@@ -26,11 +26,11 @@ describe("types", () => {
 
 		expectTypeOf(dockerfile.type).toEqualTypeOf<"Dockerfile">();
 		expectTypeOf(dockerfile.body).toEqualTypeOf<InstructionNode[]>();
-		expectTypeOf(dockerfile).toMatchTypeOf<DockerNode>();
+		expectTypeOf(dockerfile).toExtend<DockerNode>();
 	});
 
 	it("should type FROM nodes as instructions", () => {
-		expectTypeOf<FromInstructionNode>().toMatchTypeOf<InstructionNode>();
+		expectTypeOf<FromInstructionNode>().toExtend<InstructionNode>();
 		expectTypeOf<FromInstructionNode["keyword"]>().toEqualTypeOf<"FROM">();
 	});
 
@@ -42,7 +42,7 @@ describe("types", () => {
 			arguments: [],
 		} satisfies ShellFormNode;
 
-		expectTypeOf(shellForm).toMatchTypeOf<ShellFormNode>();
+		expectTypeOf(shellForm).toExtend<ShellFormNode>();
 	});
 
 	it("should type rule definitions", () => {
